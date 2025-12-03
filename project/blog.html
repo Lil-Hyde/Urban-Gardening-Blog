@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Blog - Urban Garden Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Urban Garden Hub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Garden Blog</h1>
+                <p>Expert tips, guides, and insights for urban gardeners</p>
+            </div>
+        </section>
+
+        <!-- Blog Content -->
+        <section class="blog-section">
+            <div class="container">
+                <div class="blog-layout">
+                    <!-- Main Content -->
+                    <div class="blog-main">
+                        <!-- Featured Post -->
+                        <article class="featured-post">
+                            <div class="post-image">
+                                <img src="https://images.pexels.com/photos/4207892/pexels-photo-4207892.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Container Gardening">
+                            </div>
+                            <div class="post-content">
+                                <div class="post-meta">
+                                    <span class="post-category">Container Gardening</span>
+                                    <span class="post-date">March 15, 2025</span>
+                                </div>
+                                <h2>10 Best Vegetables for Small Spaces</h2>
+                                <p>Maximize your harvest in minimal space with these compact, high-yield vegetables perfect for urban gardeners. Whether you have a tiny balcony or a small patio, these vegetables will thrive in containers and provide abundant harvests throughout the growing season.</p>
+                                
+                                <!-- Mini Tool: Sunlight Calculator -->
+                                <div class="mini-tool">
+                                    <h4><i class="fas fa-sun"></i> Sunlight Calculator</h4>
+                                    <p>Calculate how much sunlight your garden space receives:</p>
+                                    <div class="tool-inputs">
+                                        <label>
+                                            Hours of direct sunlight:
+                                            <input type="number" id="sunlight-hours" min="0" max="12" value="6">
+                                        </label>
+                                        <button onclick="calculateSunlight()" class="btn btn-secondary btn-small">Calculate</button>
+                                    </div>
+                                    <div id="sunlight-result" class="tool-result"></div>
+                                </div>
+
+                                <h3>Top Vegetables for Container Growing</h3>
+                                <div class="product-recommendations">
+                                    <div class="product-card">
+                                        <img src="https://images.pexels.com/photos/1327838/pexels-photo-1327838.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Tomato Seeds">
+                                        <h4>Cherry Tomato Seeds</h4>
+                                        <p>Perfect for containers, high yield</p>
+                                        <div class="product-price">$12.99</div>
+                                        <button onclick="addToCart('cherry-tomato-seeds', 'Cherry Tomato Seeds', 12.99)" class="btn btn-secondary btn-small">Add to Cart</button>
+                                    </div>
+                                    <div class="product-card">
+                                        <img src="media/Mixed Lettuce Seeds for Planting - 100 Pcs.jpeg" alt="Lettuce Seeds">
+                                        <h4>Lettuce Mix Seeds</h4>
+                                        <p>Fast-growing, continuous harvest</p>
+                                        <div class="product-price">$8.99</div>
+                                        <button onclick="addToCart('lettuce-mix-seeds', 'Lettuce Mix Seeds', 8.99)" class="btn btn-secondary btn-small">Add to Cart</button>
+                                    </div>
+                                    <div class="product-card">
+                                        <img src="media/Deluxe 8 Herb Garden Kit – Best Unique Gift.jpeg" alt="Herb Kit">
+                                        <h4>Herb Starter Kit</h4>
+                                        <p>Basil, oregano, and thyme</p>
+                                        <div class="product-price">$24.99</div>
+                                        <button onclick="addToCart('herb-starter-kit', 'Herb Starter Kit', 24.99)" class="btn btn-secondary btn-small">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Regular Posts -->
+                        <div class="blog-posts">
+                            <article class="blog-post">
+                                <div class="post-image">
+                                    <img src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Composting">
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Composting</span>
+                                        <span class="post-date">March 12, 2025</span>
+                                    </div>
+                                    <h3>Urban Composting Made Simple</h3>
+                                    <p>Turn your kitchen scraps into black gold with our step-by-step guide to apartment-friendly composting methods.</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+
+                            <article class="blog-post">
+                                <div class="post-image">
+                                    <img src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Herb Garden">
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Herbs</span>
+                                        <span class="post-date">March 10, 2025</span>
+                                    </div>
+                                    <h3>Essential Herbs for Every Kitchen Garden</h3>
+                                    <p>Grow fresh flavors year-round with these must-have herbs that thrive in urban environments.</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+
+                            <article class="blog-post">
+                                <div class="post-image">
+                                    <img src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Pest Control">
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Plant Care</span>
+                                        <span class="post-date">March 8, 2025</span>
+                                    </div>
+                                    <h3>Natural Pest Control for Urban Gardens</h3>
+                                    <p>Keep your plants healthy without harmful chemicals using these organic pest management strategies.</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <aside class="blog-sidebar">
+                        <div class="sidebar-widget">
+                            <h3>Categories</h3>
+                            <ul class="category-list">
+                                <li><a href="#" data-category="all">All Posts <span>(24)</span></a></li>
+                                <li><a href="#" data-category="container-gardening">Container Gardening <span>(8)</span></a></li>
+                                <li><a href="#" data-category="composting">Composting <span>(5)</span></a></li>
+                                <li><a href="#" data-category="herbs">Herbs <span>(6)</span></a></li>
+                                <li><a href="#" data-category="plant-care">Plant Care <span>(5)</span></a></li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <h3>Popular Posts</h3>
+                            <div class="popular-posts">
+                                <div class="popular-post">
+                                    <img src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Post">
+                                    <div>
+                                        <h4>5 Mistakes New Gardeners Make</h4>
+                                        <span class="post-date">March 5, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="popular-post">
+                                    <img src="media/9 House Plants That Need Almost no Sunlight.jpeg" alt="Post">
+                                    <div>
+                                        <h4>Best Plants for North-Facing Balconies</h4>
+                                        <span class="post-date">March 3, 2025</span>
+                                    </div>
+                                </div>
+                                <div class="popular-post">
+                                    <img src="media/Zone   Vegetable Garden Layout.jpeg" alt="Post">
+                                    <div>
+                                        <h4>Seasonal Planting Guide</h4>
+                                        <span class="post-date">March 1, 2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <h3>Recommended Products</h3>
+                            <div class="sidebar-products">
+                                <div class="sidebar-product">
+                                    <img src="media/Home Garden Soil Test Kit_ A basic easy to use….jpeg" alt="Soil Test Kit">
+                                    <div>
+                                        <h4>Soil Test Kit</h4>
+                                        <div class="product-price">$19.99</div>
+                                        <button onclick="addToCart('soil-test-kit', 'Soil Test Kit', 19.99)" class="btn btn-secondary btn-small">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="sidebar-product">
+                                    <img src="media/Hoop Handle Copper Watering Can, 1_3 Gallon.jpeg" alt="Watering Can">
+                                    <div>
+                                        <h4>Copper Watering Can</h4>
+                                        <div class="product-price">$34.99</div>
+                                        <button onclick="addToCart('copper-watering-can', 'Copper Watering Can', 34.99)" class="btn btn-secondary btn-small">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Urban Garden Hub</span>
+                    </div>
+                    <p>Empowering urban gardeners with knowledge, tools, and community support for sustainable city living.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="blog.html">Container Gardening</a></li>
+                        <li><a href="blog.html">Composting</a></li>
+                        <li><a href="blog.html">Herbs & Vegetables</a></li>
+                        <li><a href="blog.html">Plant Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">FAQ</a></li>
+                        <li><a href="contact.html">Sponsorship</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Urban Garden Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

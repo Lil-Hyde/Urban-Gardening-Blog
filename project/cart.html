@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Urban Garden Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Urban Garden Hub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-icon active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Shopping Cart</h1>
+                <p>Review your selected items and proceed to checkout</p>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section class="cart-section">
+            <div class="container">
+                <div class="cart-layout">
+                    <!-- Cart Items -->
+                    <div class="cart-main">
+                        <div class="cart-header">
+                            <h2>Your Items</h2>
+                            <button onclick="clearCart()" class="btn btn-outline btn-small">Clear Cart</button>
+                        </div>
+                        
+                        <div id="cart-items" class="cart-items">
+                            <div class="empty-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h3>Your cart is empty</h3>
+                                <p>Add some great gardening products to get started!</p>
+                                <a href="blog.html" class="btn btn-primary">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Summary -->
+                    <div class="cart-sidebar">
+                        <div class="cart-summary">
+                            <h3>Order Summary</h3>
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="cart-subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping:</span>
+                                <span id="cart-shipping">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax:</span>
+                                <span id="cart-tax">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="cart-total">$0.00</span>
+                            </div>
+                            <button id="checkout-btn" class="btn btn-primary btn-full" disabled>
+                                Proceed to Checkout
+                            </button>
+                        </div>
+
+                        <div class="cart-benefits">
+                            <h4>Benefits of Shopping with Us</h4>
+                            <ul>
+                                <li><i class="fas fa-shipping-fast"></i> Free shipping over $50</li>
+                                <li><i class="fas fa-undo"></i> 30-day return policy</li>
+                                <li><i class="fas fa-leaf"></i> Eco-friendly packaging</li>
+                                <li><i class="fas fa-support"></i> Expert gardening support</li>
+                            </ul>
+                        </div>
+
+                        <div class="recommended-products">
+                            <h4>You Might Also Like</h4>
+                            <div class="recommended-item">
+                                <img src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Garden Gloves">
+                                <div class="recommended-info">
+                                    <h5>Garden Gloves</h5>
+                                    <span class="price">$15.99</span>
+                                    <button onclick="addToCart('garden-gloves', 'Garden Gloves', 15.99)" class="btn btn-secondary btn-small">Add</button>
+                                </div>
+                            </div>
+                            <div class="recommended-item">
+                                <img src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Plant Food">
+                                <div class="recommended-info">
+                                    <h5>Organic Plant Food</h5>
+                                    <span class="price">$12.99</span>
+                                    <button onclick="addToCart('organic-plant-food', 'Organic Plant Food', 12.99)" class="btn btn-secondary btn-small">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continue Shopping -->
+        <section class="continue-shopping">
+            <div class="container">
+                <h2>Continue Shopping</h2>
+                <div class="product-categories">
+                    <a href="blog.html" class="category-card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Seeds & Plants</h3>
+                        <p>Explore our collection of seeds and starter plants</p>
+                    </a>
+                    <a href="resources.html" class="category-card">
+                        <i class="fas fa-tools"></i>
+                        <h3>Garden Tools</h3>
+                        <p>Essential tools for every urban gardener</p>
+                    </a>
+                    <a href="resources.html" class="category-card">
+                        <i class="fas fa-box"></i>
+                        <h3>Containers & Planters</h3>
+                        <p>Perfect containers for your urban garden</p>
+                    </a>
+                    <a href="resources.html" class="category-card">
+                        <i class="fas fa-tint"></i>
+                        <h3>Soil & Fertilizers</h3>
+                        <p>Premium soil mixes and organic fertilizers</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Urban Garden Hub</span>
+                    </div>
+                    <p>Empowering urban gardeners with knowledge, tools, and community support for sustainable city living.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="blog.html">Container Gardening</a></li>
+                        <li><a href="blog.html">Composting</a></li>
+                        <li><a href="blog.html">Herbs & Vegetables</a></li>
+                        <li><a href="blog.html">Plant Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">FAQ</a></li>
+                        <li><a href="contact.html">Sponsorship</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Urban Garden Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

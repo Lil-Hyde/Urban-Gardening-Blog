@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tools - Urban Garden Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Urban Garden Hub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="tools.html" class="nav-link active">Tools</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Interactive Garden Tools</h1>
+                <p>Professional-grade tools to plan, manage, and optimize your urban garden</p>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section class="tools-section">
+            <div class="container">
+                <!-- Planting Calendar -->
+                <div class="tool-container" id="planting-calendar">
+                    <div class="tool-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Planting Calendar</h2>
+                        <p>Get personalized planting schedules based on your location and climate zone</p>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-inputs">
+                            <div class="input-group">
+                                <label for="zip-code">ZIP Code:</label>
+                                <input type="text" id="zip-code" placeholder="Enter your ZIP code">
+                            </div>
+                            <div class="input-group">
+                                <label for="plant-type">Plant Type:</label>
+                                <select id="plant-type">
+                                    <option value="">Select plant type</option>
+                                    <option value="tomatoes">Tomatoes</option>
+                                    <option value="lettuce">Lettuce</option>
+                                    <option value="herbs">Herbs</option>
+                                    <option value="peppers">Peppers</option>
+                                    <option value="carrots">Carrots</option>
+                                </select>
+                            </div>
+                            <button onclick="generatePlantingSchedule()" class="btn btn-primary">Generate Schedule</button>
+                        </div>
+                        <div id="planting-schedule" class="tool-result"></div>
+                    </div>
+                </div>
+
+                <!-- Soil pH Calculator -->
+                <div class="tool-container" id="soil-calculator">
+                    <div class="tool-header">
+                        <h2><i class="fas fa-flask"></i> Soil pH Calculator</h2>
+                        <p>Determine the perfect soil conditions for your plants</p>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-inputs">
+                            <div class="input-group">
+                                <label for="current-ph">Current Soil pH:</label>
+                                <input type="number" id="current-ph" min="0" max="14" step="0.1" placeholder="6.5">
+                            </div>
+                            <div class="input-group">
+                                <label for="target-plant">Target Plant:</label>
+                                <select id="target-plant">
+                                    <option value="">Select plant</option>
+                                    <option value="tomatoes">Tomatoes (6.0-6.8)</option>
+                                    <option value="lettuce">Lettuce (6.0-7.0)</option>
+                                    <option value="herbs">Herbs (6.0-7.5)</option>
+                                    <option value="peppers">Peppers (6.0-6.8)</option>
+                                    <option value="carrots">Carrots (6.0-6.8)</option>
+                                </select>
+                            </div>
+                            <button onclick="calculateSoilPH()" class="btn btn-primary">Calculate</button>
+                        </div>
+                        <div id="ph-result" class="tool-result"></div>
+                    </div>
+                </div>
+
+                <!-- Garden Planner -->
+                <div class="tool-container" id="garden-planner">
+                    <div class="tool-header">
+                        <h2><i class="fas fa-th-large"></i> Garden Planner</h2>
+                        <p>Design your perfect garden layout with our interactive planning tool</p>
+                    </div>
+                    <div class="tool-content">
+                        <div class="planner-controls">
+                            <div class="control-group">
+                                <label for="garden-width">Width (feet):</label>
+                                <input type="number" id="garden-width" min="1" max="20" value="8">
+                            </div>
+                            <div class="control-group">
+                                <label for="garden-height">Height (feet):</label>
+                                <input type="number" id="garden-height" min="1" max="20" value="6">
+                            </div>
+                            <button onclick="createGardenGrid()" class="btn btn-secondary">Create Grid</button>
+                        </div>
+                        <div class="plant-palette">
+                            <h4>Drag plants to your garden:</h4>
+                            <div class="plant-items">
+                                <div class="plant-item" draggable="true" data-plant="tomato">
+                                    <i class="fas fa-circle" style="color: #ff6b6b;"></i>
+                                    Tomato
+                                </div>
+                                <div class="plant-item" draggable="true" data-plant="lettuce">
+                                    <i class="fas fa-circle" style="color: #4ecdc4;"></i>
+                                    Lettuce
+                                </div>
+                                <div class="plant-item" draggable="true" data-plant="herb">
+                                    <i class="fas fa-circle" style="color: #45b7d1;"></i>
+                                    Herbs
+                                </div>
+                                <div class="plant-item" draggable="true" data-plant="pepper">
+                                    <i class="fas fa-circle" style="color: #f9ca24;"></i>
+                                    Pepper
+                                </div>
+                                <div class="plant-item" draggable="true" data-plant="carrot">
+                                    <i class="fas fa-circle" style="color: #f0932b;"></i>
+                                    Carrot
+                                </div>
+                            </div>
+                        </div>
+                        <div id="garden-grid" class="garden-grid"></div>
+                        <div class="planner-actions">
+                            <button onclick="clearGarden()" class="btn btn-outline">Clear Garden</button>
+                            <button onclick="saveGardenPlan()" class="btn btn-primary">Save Plan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watering Schedule Calculator -->
+                <div class="tool-container" id="watering-calculator">
+                    <div class="tool-header">
+                        <h2><i class="fas fa-tint"></i> Watering Schedule Calculator</h2>
+                        <p>Create the perfect watering schedule for your plants</p>
+                    </div>
+                    <div class="tool-content">
+                        <div class="tool-inputs">
+                            <div class="input-group">
+                                <label for="container-size">Container Size:</label>
+                                <select id="container-size">
+                                    <option value="">Select container size</option>
+                                    <option value="small">Small (1-5 gallons)</option>
+                                    <option value="medium">Medium (5-15 gallons)</option>
+                                    <option value="large">Large (15+ gallons)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="plant-water-needs">Plant Water Needs:</label>
+                                <select id="plant-water-needs">
+                                    <option value="">Select plant type</option>
+                                    <option value="high">High (Tomatoes, Peppers)</option>
+                                    <option value="medium">Medium (Lettuce, Herbs)</option>
+                                    <option value="low">Low (Succulents, Cacti)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="climate-zone">Climate:</label>
+                                <select id="climate-zone">
+                                    <option value="">Select climate</option>
+                                    <option value="hot">Hot & Dry</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="cool">Cool & Humid</option>
+                                </select>
+                            </div>
+                            <button onclick="calculateWateringSchedule()" class="btn btn-primary">Calculate Schedule</button>
+                        </div>
+                        <div id="watering-schedule" class="tool-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Urban Garden Hub</span>
+                    </div>
+                    <p>Empowering urban gardeners with knowledge, tools, and community support for sustainable city living.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="blog.html">Container Gardening</a></li>
+                        <li><a href="blog.html">Composting</a></li>
+                        <li><a href="blog.html">Herbs & Vegetables</a></li>
+                        <li><a href="blog.html">Plant Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">FAQ</a></li>
+                        <li><a href="contact.html">Sponsorship</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Urban Garden Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

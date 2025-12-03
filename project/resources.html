@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - Urban Garden Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Urban Garden Hub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="resources.html" class="nav-link active">Resources</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Resource Library</h1>
+                <p>Free downloads, guides, and tools to help you succeed in your urban gardening journey</p>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="resources-section">
+            <div class="container">
+                <!-- Free Downloads -->
+                <div class="resource-category">
+                    <h2><i class="fas fa-download"></i> Free Downloads</h2>
+                    <div class="resources-grid">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Monthly Planting Checklist</h3>
+                            <p>Season-by-season guide to what to plant, when to plant, and care tips for each month.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">PDF Guide</span>
+                                <span class="resource-pages">12 pages</span>
+                            </div>
+                            <button onclick="downloadResource('planting-checklist')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <h3>Pest Control Guide</h3>
+                            <p>Natural and organic methods to identify and treat common garden pests without harmful chemicals.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">PDF Guide</span>
+                                <span class="resource-pages">20 pages</span>
+                            </div>
+                            <button onclick="downloadResource('pest-control')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3>Seed Starting Guide</h3>
+                            <p>Complete guide to starting seeds indoors, including timing, equipment, and troubleshooting.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">PDF Guide</span>
+                                <span class="resource-pages">16 pages</span>
+                            </div>
+                            <button onclick="downloadResource('seed-starting')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <h3>Watering Schedule Template</h3>
+                            <p>Printable template to track watering schedules for different plants and container sizes.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">Excel Template</span>
+                                <span class="resource-pages">Customizable</span>
+                            </div>
+                            <button onclick="downloadResource('watering-schedule')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printable Planners -->
+                <div class="resource-category">
+                    <h2><i class="fas fa-print"></i> Printable Planners</h2>
+                    <div class="resources-grid">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <h3>Garden Layout Planner</h3>
+                            <p>Graph paper templates for planning your garden layout with different grid sizes.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">PDF Planner</span>
+                                <span class="resource-pages">6 layouts</span>
+                            </div>
+                            <button onclick="downloadResource('garden-layout')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Harvest Tracking Journal</h3>
+                            <p>Track your harvest yields, varieties, and notes to improve your garden year over year.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">PDF Journal</span>
+                                <span class="resource-pages">24 pages</span>
+                            </div>
+                            <button onclick="downloadResource('harvest-journal')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <h3>Garden Maintenance Schedule</h3>
+                            <p>Weekly and monthly maintenance tasks to keep your garden healthy and productive.</p>
+                            <div class="resource-meta">
+                                <span class="resource-type">PDF Schedule</span>
+                                <span class="resource-pages">8 pages</span>
+                            </div>
+                            <button onclick="downloadResource('maintenance-schedule')" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download Free
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Products -->
+                <div class="resource-category">
+                    <h2><i class="fas fa-shopping-basket"></i> Recommended Products</h2>
+                    <div class="product-categories">
+                        <div class="product-category">
+                            <h3>Essential Tools</h3>
+                            <div class="product-grid">
+                                <div class="product-card">
+                                    <img src="media/Luster Leaf Professional Soil Test Kit _ 80 Count.jpeg" alt="Soil Test Kit">
+                                    <h4>Professional Soil Test Kit</h4>
+                                    <p>Test pH, nitrogen, phosphorus, and potassium levels</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(4.8/5)</span>
+                                    </div>
+                                    <div class="product-price">$29.99</div>
+                                    <button onclick="addToCart('soil-test-kit-pro', 'Professional Soil Test Kit', 29.99)" class="btn btn-primary">Add to Cart</button>
+                                </div>
+
+                                <div class="product-card">
+                                    <img src="media/Hoop Handle Copper Watering Can, 1_3 Gallon.jpeg" alt="Watering Can">
+                                    <h4>Copper Watering Can</h4>
+                                    <p>2-gallon capacity with removable rose</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(4.6/5)</span>
+                                    </div>
+                                    <div class="product-price">$45.99</div>
+                                    <button onclick="addToCart('copper-watering-can', 'Copper Watering Can', 45.99)" class="btn btn-primary">Add to Cart</button>
+                                </div>
+
+                                <div class="product-card">
+                                    <img src="media/8_ Professional Garden Pruning Shears, Bypass, Black.jpeg" alt="Pruning Shears">
+                                    <h4>Bypass Pruning Shears</h4>
+                                    <p>High-carbon steel blades with ergonomic grip</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(4.7/5)</span>
+                                    </div>
+                                    <div class="product-price">$24.99</div>
+                                    <button onclick="addToCart('pruning-shears', 'Bypass Pruning Shears', 24.99)" class="btn btn-primary">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-category">
+                            <h3>Seeds & Plants</h3>
+                            <div class="product-grid">
+                                <div class="product-card">
+                                    <img src="media/f01a3569-b42d-435f-b65b-af83c1b11f71.jpeg" alt="Heirloom Tomato Seeds">
+                                    <h4>Heirloom Tomato Collection</h4>
+                                    <p>6 varieties of heirloom tomato seeds</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(4.9/5)</span>
+                                    </div>
+                                    <div class="product-price">$18.99</div>
+                                    <button onclick="addToCart('heirloom-tomato-collection', 'Heirloom Tomato Collection', 18.99)" class="btn btn-primary">Add to Cart</button>
+                                </div>
+
+                                <div class="product-card">
+                                    <img src="media/Health care from your home garden - Medicinal Garden Kit.jpeg" alt="Herb Garden Kit">
+                                    <h4>Complete Herb Garden Kit</h4>
+                                    <p>10 essential herbs with growing instructions</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(4.5/5)</span>
+                                    </div>
+                                    <div class="product-price">$32.99</div>
+                                    <button onclick="addToCart('herb-garden-kit', 'Complete Herb Garden Kit', 32.99)" class="btn btn-primary">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter CTA -->
+        <section class="newsletter-cta">
+            <div class="container">
+                <h2>Get New Resources First</h2>
+                <p>Subscribe to our newsletter and be the first to know about new guides, templates, and tools.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Urban Garden Hub</span>
+                    </div>
+                    <p>Empowering urban gardeners with knowledge, tools, and community support for sustainable city living.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="blog.html">Container Gardening</a></li>
+                        <li><a href="blog.html">Composting</a></li>
+                        <li><a href="blog.html">Herbs & Vegetables</a></li>
+                        <li><a href="blog.html">Plant Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">FAQ</a></li>
+                        <li><a href="contact.html">Sponsorship</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Urban Garden Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
